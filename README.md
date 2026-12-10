@@ -46,6 +46,7 @@ python -m worlds --help
 | 09 | [The maturity ladder](tutorial/09-maturity.md) | L0 to L5, computed from disk |
 | 10 | [A grammar](tutorial/10-grammar.md) | Meaning in, world out |
 | 11 | [An agent lives in the world](tutorial/11-the-agent.md) | Observe, decide, act, journal |
+| 12 | [The hub](tutorial/12-the-hub.md) | A person sees what the agent sees |
 
 ## The example world
 
