@@ -1,0 +1,8 @@
+{
+  "default": "human",
+  "rules": [
+    { "pattern": "plant.*.health", "owner": ["agent", "world"] },
+    { "pattern": "creature.*.x", "owner": "world" },
+    { "pattern": "creature.*.y", "owner": "world" }
+  ]
+}

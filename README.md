@@ -39,6 +39,7 @@ python -m worlds --help
 | 02 | [Stable identity](tutorial/02-stable-identity.md) | Names change, ids do not |
 | 03 | [The folder is a graph](tutorial/03-the-folder-is-a-graph.md) | Incremental builds; renames cost nothing |
 | 04 | [The semantic diff](tutorial/04-semantic-diff.md) | Added, removed, renamed, changed |
+| 05 | [Ownership and conflicts](tutorial/05-ownership.md) | Every property has an owner |
 
 ## The example world
 
