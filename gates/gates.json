@@ -1,9 +1,10 @@
 [
-  { "id": "G1", "title": "a world explains itself", "kind": "contract", "worlds": "*", "check": { "exists": "README.md" } },
-  { "id": "G2", "title": "facts are measured", "kind": "contract", "worlds": "*", "check": { "exists": "data/facts.json" } },
-  { "id": "G3", "title": "no plant needs care", "kind": "measured", "worlds": "*", "check": { "fact": "min_health", "op": ">=", "token": "plant.health.min" } },
-  { "id": "G4", "title": "the last build had no conflict", "kind": "conflict", "worlds": "*" },
-  { "id": "G5", "title": "tokens do not drift", "kind": "tokens" },
-  { "id": "G6", "title": "kits are not forked", "kind": "kits" },
-  { "id": "G7", "title": "the meadow keeps its three plants", "kind": "measured", "worlds": "W5vAIaN6", "check": { "fact": "plants", "op": ">=", "value": 3 } }
+  {"id": "G1", "title": "a world explains itself", "kind": "contract", "worlds": "*", "check": {"exists": "README.md"}},
+  {"id": "G2", "title": "facts are measured", "kind": "contract", "worlds": "*", "check": {"exists": "data/facts.json"}},
+  {"id": "G3", "title": "no plant needs care", "kind": "measured", "worlds": "*", "check": {"fact": "min_health", "op": ">=", "token": "plant.health.min"}},
+  {"id": "G4", "title": "the last build had no conflict", "kind": "conflict", "worlds": "*"},
+  {"id": "G5", "title": "tokens do not drift", "kind": "tokens"},
+  {"id": "G6", "title": "kits are not forked", "kind": "kits"},
+  {"id": "G7", "title": "the meadow keeps its three plants", "kind": "measured", "worlds": "W5vAIaN6", "check": {"fact": "plants", "op": ">=", "value": 3}},
+  {"id": "G8", "title": "the brook keeps its wood", "kind": "measured", "worlds": "FBiM3zHb", "check": {"fact": "plants", "op": ">=", "value": 10}}
 ]

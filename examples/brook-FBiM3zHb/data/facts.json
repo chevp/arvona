@@ -1,0 +1,13 @@
+{
+  "nodes": 19,
+  "kinds": {
+    "creature": 2,
+    "group": 3,
+    "plant": 12,
+    "water": 2
+  },
+  "plants": 12,
+  "creatures": 2,
+  "min_health": 1.0,
+  "avg_health": 1.0
+}

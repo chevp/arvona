@@ -1,0 +1,8 @@
+{
+  "kit": "flora/birch",
+  "props": {
+    "x": 103,
+    "y": 32,
+    "health": 1.0
+  }
+}

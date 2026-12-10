@@ -1,0 +1,8 @@
+{
+  "kit": "flora/fern",
+  "props": {
+    "x": 50,
+    "y": 7,
+    "health": 1.0
+  }
+}

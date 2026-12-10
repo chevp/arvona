@@ -133,7 +133,10 @@ def render_map(world: w.World, result: dict) -> None:
         r = p.get("r", 2.2) * scale
         opacity = max(0.15, min(1.0, p.get("health", 1.0)))
         parts.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="{color}" fill-opacity="{opacity:.2f}"/>')
-        parts.append(f'<text x="{x + r + 3:.0f}" y="{y + 4:.0f}" fill="#333">{nid}</text>')
+        if node["kind"] == "water":
+            parts.append(f'<text x="{x:.0f}" y="{y + 4:.0f}" fill="#fff" text-anchor="middle">{nid}</text>')
+        else:
+            parts.append(f'<text x="{x + r + 3:.0f}" y="{y + 4:.0f}" fill="#333">{nid.split(".")[-1]}</text>')
     parts.append(f'<text x="8" y="{height - 8}" fill="#666">{world.name} ({world.id})</text>')
     parts.append("</svg>")
     w.write_text(world.gen / "map.svg", "\n".join(parts) + "\n")

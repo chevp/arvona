@@ -14,5 +14,9 @@
   "meadow.creatures": {
     "value": 1,
     "source": "W5vAIaN6:data/facts.json#creatures"
+  },
+  "brook.plants": {
+    "value": 12,
+    "source": "FBiM3zHb:data/facts.json#plants"
   }
 }

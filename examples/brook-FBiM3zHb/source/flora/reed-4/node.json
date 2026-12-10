@@ -1,0 +1,8 @@
+{
+  "kit": "flora/reed",
+  "props": {
+    "x": 35,
+    "y": 57,
+    "health": 1.0
+  }
+}

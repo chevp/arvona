@@ -44,6 +44,7 @@ python -m worlds --help
 | 07 | [Kits](tutorial/07-kits.md) | Shared building blocks; copies are forks |
 | 08 | [Quality gates as data](tutorial/08-gates.md) | A problem that must not come back is a gate |
 | 09 | [The maturity ladder](tutorial/09-maturity.md) | L0 to L5, computed from disk |
+| 10 | [A grammar](tutorial/10-grammar.md) | Meaning in, world out |
 
 ## The example world
 
