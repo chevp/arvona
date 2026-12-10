@@ -38,6 +38,7 @@ python -m worlds --help
 | 01 | [A world is a folder](tutorial/01-a-world-is-a-folder.md) | Everything an agent needs is on disk |
 | 02 | [Stable identity](tutorial/02-stable-identity.md) | Names change, ids do not |
 | 03 | [The folder is a graph](tutorial/03-the-folder-is-a-graph.md) | Incremental builds; renames cost nothing |
+| 04 | [The semantic diff](tutorial/04-semantic-diff.md) | Added, removed, renamed, changed |
 
 ## The example world
 
