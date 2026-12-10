@@ -1,0 +1,6 @@
+{
+  "name": "event-tickets",
+  "stack": "C# on .NET 10",
+  "source": "src",
+  "test": "dotnet run --project Tickets.csproj -v q"
+}

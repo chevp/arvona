@@ -1,7 +1,0 @@
-{
-  "oak": {"kind": "plant", "props": {"species": "oak", "r": 3.5, "health": 1.0}},
-  "reed": {"kind": "plant", "props": {"species": "reed", "r": 1.6, "health": 1.0}},
-  "fern": {"kind": "plant", "props": {"species": "fern", "r": 2.0, "health": 1.0}},
-  "rose": {"kind": "plant", "props": {"species": "rose", "r": 1.8, "health": 1.0}},
-  "birch": {"kind": "plant", "props": {"species": "birch", "r": 2.8, "health": 1.0}}
-}

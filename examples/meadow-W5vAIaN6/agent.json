@@ -1,6 +1,0 @@
-{
-  "goal": "keep every plant of the meadow healthy without touching its design",
-  "actions": ["water", "rest", "stop"],
-  "remedies": { "min_health": "water" },
-  "water_amount": 0.3
-}

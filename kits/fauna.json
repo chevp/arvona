@@ -1,4 +1,0 @@
-{
-  "deer": { "kind": "creature", "props": { "species": "deer", "r": 2.4, "speed": 3 } },
-  "fox": { "kind": "creature", "props": { "species": "fox", "r": 1.8, "speed": 5 } }
-}
