@@ -42,6 +42,7 @@ python -m worlds --help
 | 05 | [Ownership and conflicts](tutorial/05-ownership.md) | Every property has an owner |
 | 06 | [Measured facts and tokens](tutorial/06-tokens.md) | Values with a source; drift is a finding |
 | 07 | [Kits](tutorial/07-kits.md) | Shared building blocks; copies are forks |
+| 08 | [Quality gates as data](tutorial/08-gates.md) | A problem that must not come back is a gate |
 
 ## The example world
 
