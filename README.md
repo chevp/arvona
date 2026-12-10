@@ -36,10 +36,11 @@ python -m worlds --help
 | # | Chapter | Idea |
 |---|---|---|
 | 01 | [A world is a folder](tutorial/01-a-world-is-a-folder.md) | Everything an agent needs is on disk |
+| 02 | [Stable identity](tutorial/02-stable-identity.md) | Names change, ids do not |
 
 ## The example world
 
-[`examples/meadow`](examples/meadow) is a small meadow with a pond, three
+[`examples/meadow-W5vAIaN6`](examples/meadow-W5vAIaN6) is a small meadow with a pond, three
 plants and a deer. Each chapter teaches it something new, so by the end it is
 a world with a map, rules, gates and an agent that tends it.
 

@@ -36,8 +36,13 @@ def read_json(path: Path, default=None):
 
 
 def write_json(path: Path, data) -> None:
+    write_text(path, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+
+def write_text(path: Path, text: str) -> None:
+    """Write UTF-8 with LF line endings on every platform."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False, sort_keys=False) + "\n", encoding="utf-8")
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 @dataclass
@@ -118,7 +123,7 @@ def create(name: str, root: Path | None = None) -> World:
     for init in INITIALIZERS:
         init(world)
     world.save()
-    (path / "README.md").write_text(README.format(name=name), encoding="utf-8")
+    write_text(path / "README.md", README.format(name=name))
     return world
 
 
