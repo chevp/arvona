@@ -41,6 +41,7 @@ python -m worlds --help
 | 04 | [The semantic diff](tutorial/04-semantic-diff.md) | Added, removed, renamed, changed |
 | 05 | [Ownership and conflicts](tutorial/05-ownership.md) | Every property has an owner |
 | 06 | [Measured facts and tokens](tutorial/06-tokens.md) | Values with a source; drift is a finding |
+| 07 | [Kits](tutorial/07-kits.md) | Shared building blocks; copies are forks |
 
 ## The example world
 

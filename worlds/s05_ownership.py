@@ -61,15 +61,22 @@ def node_folder(world: w.World, nid: str):
     raise SystemExit(f"no node '{nid}' in {world.name}")
 
 
+def kind_of(world: w.World, nid: str) -> str:
+    """The resolved kind - a node may inherit it from a kit (step 07)."""
+    nodes = graph.read_nodes(world)
+    if nid not in nodes:
+        raise SystemExit(f"no node '{nid}' in {world.name}")
+    return nodes[nid]["kind"]
+
+
 def set_prop(world: w.World, actor: str, nid: str, prop: str, value) -> None:
     """The one way an agent or a world rule changes a property."""
     folder = node_folder(world, nid)
     raw = w.read_json(folder / "node.json", {}) or {}
-    kind = raw.get("kind", "group")
+    kind = kind_of(world, nid)
     allowed = owners(world, kind, nid, prop)
     if actor not in allowed:
         raise PermissionError(f"{actor} may not set {kind}.{nid}.{prop} (owner: {', '.join(allowed)})")
-    raw.setdefault("kind", kind)
     raw.setdefault("props", {})[prop] = value
     w.write_json(folder / "node.json", raw)
     writes = w.read_json(_writes_file(world), {})
@@ -138,6 +145,5 @@ def _owner_args(p):
 @command("owner", "who owns a property", _owner_args)
 def cmd_owner(ns) -> int:
     world = w.load(ns.world)
-    raw = w.read_json(node_folder(world, ns.node) / "node.json", {}) or {}
-    print(", ".join(owners(world, raw.get("kind", "group"), ns.node, ns.prop)))
+    print(", ".join(owners(world, kind_of(world, ns.node), ns.node, ns.prop)))
     return 0

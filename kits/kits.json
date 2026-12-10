@@ -1,0 +1,16 @@
+{
+  "flora": {
+    "file": "kits/flora.json",
+    "layer": "component",
+    "owner": "arvona",
+    "status": "canonical",
+    "description": "plants of temperate meadows"
+  },
+  "fauna": {
+    "file": "kits/fauna.json",
+    "layer": "component",
+    "owner": "arvona",
+    "status": "draft",
+    "description": "animals that roam a meadow"
+  }
+}
