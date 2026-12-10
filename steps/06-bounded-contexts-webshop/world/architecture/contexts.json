@@ -1,0 +1,26 @@
+{
+  "contexts": {
+    "catalog": {
+      "path": "src/catalog",
+      "api": "src/catalog/api.ts",
+      "owner": "catalogue team",
+      "holds": "products, prices, weights"
+    },
+    "ordering": {
+      "path": "src/ordering",
+      "api": "src/ordering/api.ts",
+      "owner": "orders team",
+      "holds": "customers, orders, shipping fees; publishes OrderPlaced"
+    },
+    "shipping": {
+      "path": "src/shipping",
+      "api": "src/shipping/api.ts",
+      "owner": "shipping team",
+      "holds": "shipments and parcels; listens to OrderPlaced"
+    }
+  },
+  "map": [
+    { "from": "ordering", "to": "catalog", "how": "asks catalog/api for the current price and weight of a product" },
+    { "from": "shipping", "to": "ordering", "how": "subscribes to the OrderPlaced event of ordering/api and translates it in shipping/inbound.ts" }
+  ]
+}

@@ -1,8 +1,8 @@
 __pycache__/
 *.pyc
-gen/
 .venv/
-gates/results/
 out/
 bin/
 obj/
+target/
+Cargo.lock

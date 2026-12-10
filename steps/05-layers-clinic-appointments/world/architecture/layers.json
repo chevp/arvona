@@ -1,0 +1,24 @@
+{
+  "layers": {
+    "domain": {
+      "path": "src/clinic/domain",
+      "may_use": [],
+      "holds": "the rules of the practice: Patient, Slot, Appointment, Calendar. No I/O, no clock, no framework."
+    },
+    "application": {
+      "path": "src/clinic/application",
+      "may_use": ["domain"],
+      "holds": "use cases (book, cancel, send reminders) and the ports they need (AppointmentStore, ReminderSender, Clock)."
+    },
+    "infrastructure": {
+      "path": "src/clinic/infrastructure",
+      "may_use": ["application", "domain"],
+      "holds": "adapters that implement the ports: storage, the real clock, sending messages."
+    },
+    "boot": {
+      "path": "src/clinic/boot",
+      "may_use": ["infrastructure", "application", "domain"],
+      "holds": "wires adapters into use cases and starts the program. Nothing else."
+    }
+  }
+}

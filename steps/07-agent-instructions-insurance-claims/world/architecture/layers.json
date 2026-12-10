@@ -1,0 +1,6 @@
+{
+  "layers": {
+    "domain": { "path": "src/claims/domain", "may_use": [], "holds": "tariff, items, assessment - pure functions" },
+    "application": { "path": "src/claims/application", "may_use": ["domain"], "holds": "the claims desk: takes claims, decides or refers" }
+  }
+}

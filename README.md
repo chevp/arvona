@@ -1,104 +1,107 @@
-# Arvona
+# Arvona - worlds for coding agents
 
-**Worlds for agents, built step by step.**
+A coding agent writes code fast. Whether the code is *right* depends on what
+the agent knows: the business requirement, the language of the domain, the
+rules that must never break, the decisions of the architecture.
 
-Arvona is a tutorial playground. It shows how to build a *world*: a folder
-that an AI agent can work in on its own. You start with a plain folder and,
-one step at a time, add the parts that make it safe and useful for an agent:
-stable identity, a graph with incremental builds, a semantic diff, ownership,
-measured tokens, shared kits, quality gates, a maturity ladder, a grammar, and
-finally the agent itself.
+Arvona shows, in ten small projects, how to give an agent that knowledge as a
+**world**: a `world/` folder next to the code that the agent reads before it
+writes a line. Each project is a different business with a different stack -
+parking fees, library loans, event tickets, invoicing, clinic appointments, a
+webshop, insurance claims, payment orders, subscription billing. The coding is
+a side effect. **Business requirements, domain know-how and architecture
+governance drive it.**
 
-Every step is one chapter in [`tutorial/`](tutorial/), one module in
-[`worlds/`](worlds/) and one git tag (`step-01`, `step-02`, ...). Check out a
-tag to see the playground exactly as it was at that step, or read the diff
-between two tags to see what one idea costs in code.
+## Follow the steps
+
+Each folder in `steps/` is one project and adds one concept. Read them in
+order; every README says what is new and what is still missing.
+
+| Step | Concept | Project | Stack | Level |
+|---|---|---|---|---|
+| [01](steps/01-business-first-parking-fees/) | Business first: requirements with acceptance criteria | Parking fees | TypeScript | L1 |
+| [02](steps/02-domain-language-library-loans/) | Domain language: a glossary the code follows | Library loans | Java | L1 |
+| [03](steps/03-invariants-event-tickets/) | Invariants: what must always hold | Event tickets | C# | L2 |
+| [04](steps/04-decisions-invoicing/) | Decisions: ADRs with enforced parts | Invoicing | Rust | L2 |
+| [05](steps/05-layers-clinic-appointments/) | Layers: allowed dependency directions | Clinic appointments | Java | L3 |
+| [06](steps/06-bounded-contexts-webshop/) | Bounded contexts: one model per team | Webshop | TypeScript | L3 |
+| [07](steps/07-agent-instructions-insurance-claims/) | Agent instructions: AGENTS.md, rules, skills | Insurance claims | Python | L3 |
+| [08](steps/08-gates-payment-orders/) | Gates: fitness functions on every change | Payment orders | C# | L4 |
+| [09](steps/09-change-request-subscription-billing/) | Change requests: the world changes first | Subscription billing | TypeScript | L5 |
+| [10](steps/10-portfolio-world-maturity/) | Portfolio: maturity decides delegation | Report over all steps | TypeScript | L5 |
+
+Every step README has the same parts: *The idea*, *What the agent did*,
+*Try it* (with real output), *Break it*, *Give your agent a change*,
+*Changed since the step before* and *What is still missing*.
+
+## A world
 
 ```
-git checkout step-03        # the playground after chapter 3
-git diff step-03 step-04    # everything chapter 4 adds
+world/
+  project.json              name, stack, source folder, test command
+  AGENTS.md                 how to work here, what to decide alone, what to ask
+  business/requirements.md  REQ-n with acceptance criteria
+  domain/glossary.md        Term | Meaning | In code | Avoid
+  domain/invariants.md      INV-n - what must always hold
+  architecture/decisions/   ADR-n, with check blocks the checker enforces
+  architecture/layers.json  or contexts.json - who may use whom
+  rules/                    R-n, rules for the agent, some enforced
+  skills/                   domain know-how and procedures
+  gates.json                checks that block a change when red
+  changes/                  CR-n change requests with Status and Affects
+TRACE.md                    requirement -> code -> test
+CLAUDE.md                   @world/AGENTS.md - so Claude Code reads the world
 ```
 
-No dependencies: Python 3.10+ and its standard library, on Windows, macOS and
-Linux.
+No step needs all of it. Step 01 has only `requirements.md`; every step adds
+a part.
 
-## Quick start
+## world-check
+
+One checker for all stacks, with no dependencies
+([tools/world-check.mjs](tools/world-check.mjs), Node 22 or newer):
 
 ```
-git clone https://github.com/chevp/arvona.git
-cd arvona
-python -m worlds list
-python -m worlds --help
+node tools/world-check.mjs steps/03-invariants-event-tickets
+node tools/world-check.mjs steps/03-invariants-event-tickets --no-tests
+node tools/world-check.mjs --portfolio steps
 ```
 
-## Chapters
+It checks that every requirement and invariant is named by a test, the code
+avoids the words the glossary avoids, the enforced parts of decisions and
+rules hold, the code keeps its layers and contexts, every done change request
+is traced, the gates are green and the tests pass. Then it names the
+**maturity level** of the world and the next rung:
 
-| # | Chapter | Idea |
+| Level | | The world has |
 |---|---|---|
-| 01 | [A world is a folder](tutorial/01-a-world-is-a-folder.md) | Everything an agent needs is on disk |
-| 02 | [Stable identity](tutorial/02-stable-identity.md) | Names change, ids do not |
-| 03 | [The folder is a graph](tutorial/03-the-folder-is-a-graph.md) | Incremental builds; renames cost nothing |
-| 04 | [The semantic diff](tutorial/04-semantic-diff.md) | Added, removed, renamed, changed |
-| 05 | [Ownership and conflicts](tutorial/05-ownership.md) | Every property has an owner |
-| 06 | [Measured facts and tokens](tutorial/06-tokens.md) | Values with a source; drift is a finding |
-| 07 | [Kits](tutorial/07-kits.md) | Shared building blocks; copies are forks |
-| 08 | [Quality gates as data](tutorial/08-gates.md) | A problem that must not come back is a gate |
-| 09 | [The maturity ladder](tutorial/09-maturity.md) | L0 to L5, computed from disk |
-| 10 | [A grammar](tutorial/10-grammar.md) | Meaning in, world out |
-| 11 | [An agent lives in the world](tutorial/11-the-agent.md) | Observe, decide, act, journal |
-| 12 | [The hub](tutorial/12-the-hub.md) | A person sees what the agent sees |
+| L0 | code only | nothing an agent can read |
+| L1 | required | requirements, each with a test, tests green |
+| L2 | domain-backed | + glossary the code follows, invariants with tests |
+| L3 | architected | + decisions, layers or contexts the code keeps |
+| L4 | governed | + AGENTS.md, rules, skills, gates - all green |
+| L5 | evolving | + a change request, done and traced |
 
-## The example worlds
+## What you need
 
-| World | Shows |
+| Steps | Toolchain |
 |---|---|
-| [`meadow-W5vAIaN6`](examples/meadow-W5vAIaN6) | a pond, three plants and a deer, written by hand. Every chapter teaches it something new; it ends at L4 *governed* with an agent that tends it. |
-| [`brook-FBiM3zHb`](examples/brook-FBiM3zHb) | compiled from [`world.grammar`](examples/brook-FBiM3zHb/world.grammar) in chapter 10; it reaches L5 *generative*. |
+| all | Node 22 or newer for world-check |
+| 01, 06, 09, 10 | Node 24 (runs TypeScript directly) |
+| 02, 05 | Java 21 (JDK) |
+| 03, 08 | .NET 10 SDK |
+| 04 | Rust (cargo) |
+| 07 | Python 3.10 or newer |
 
-## Five minutes, all chapters
+With `--no-tests` every world can be checked with Node alone.
 
-```
-python -m worlds build meadow             # 03: graph, incremental build, gen/map.svg
-python -m worlds diff meadow              # 04: what changed since the last build
-python -m worlds set meadow flora.fern health 0.4    # 05: write as the agent
-python -m worlds measure meadow           # 06: facts to data/facts.json
-python -m worlds kits                     # 07: shared building blocks
-python -m worlds gate                     # 08: G3 fails - the fern needs care
-python -m worlds agent meadow --steps 6 --tick       # 11: the agent repairs it
-python -m worlds compile brook            # 10: a world from a grammar
-python -m worlds build brook
-python -m worlds gate
-python -m worlds maturity                 # 09: brook L5, meadow L4
-python -m worlds hub                      # 12: open gen/hub.html
-git checkout -- examples                  # back to the start
-```
+## Use it with your agent
 
-## Layout
-
-```
-arvona.json      marks the playground root
-worlds/          the code: one module per chapter (s01_world.py ... s12_hub.py)
-tutorial/        the chapters
-examples/        the worlds
-kits/            shared building blocks          (chapter 07)
-tokens/          values everyone agrees on        (chapter 06)
-gates/           quality gates as data            (chapter 08)
-policies/        an example agent policy program  (chapter 11)
-tests/           walks the tutorial: python -m unittest discover tests
-```
-
-Each module registers its commands and hooks itself, so a chapter adds a
-file and rarely edits one. Where a chapter does edit an earlier file, its
-text says why.
-
-## Where the ideas come from
-
-The concepts are distilled from a private lab of content worlds that AI
-agents build and maintain: stable `id8` names, folder graphs with semantic
-diffs and per-property ownership, tokens with sources, kits, gates as data
-and a maturity ladder computed from disk. Arvona rebuilds them from scratch,
-small enough to read in an afternoon, with a meadow instead of a game.
+Open a step folder in Claude Code (or another agent that reads `AGENTS.md`)
+and give it the change from *Give your agent a change*. Then run
+`world-check`. The point is not whether the agent writes good code - it is
+whether the world told it enough to write the *right* code.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT

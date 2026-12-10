@@ -1,0 +1,6 @@
+{
+  "name": "clinic-appointments",
+  "stack": "Java 21",
+  "source": "src",
+  "test": "javac -d out @sources.txt && java -cp out ClinicTest"
+}

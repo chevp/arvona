@@ -1,0 +1,6 @@
+{
+  "name": "invoicing",
+  "stack": "Rust",
+  "source": "src",
+  "test": "cargo test --release -q"
+}

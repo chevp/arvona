@@ -89,14 +89,19 @@ function ids(text, prefix) {
 
 function glossary(text) {
   if (!text) return null;
-  const rows = text.split("\n").filter((l) => l.trim().startsWith("|"));
-  const head = rows[0]?.split("|").map((c) => c.trim().toLowerCase()) ?? [];
-  const col = (name) => head.indexOf(name);
-  return rows.slice(2).map((r) => {
-    const c = r.split("|").map((x) => x.trim());
-    const avoid = (c[col("avoid")] ?? "").replace(/`/g, "").split(",").map((s) => s.trim()).filter(Boolean);
-    return { term: c[col("term")]?.replace(/\*/g, ""), code: c[col("in code")]?.replace(/`/g, ""), avoid };
-  });
+  // one or more markdown tables, e.g. one per bounded context
+  const terms = [];
+  let head = null;
+  for (const line of text.split("\n")) {
+    if (!line.trim().startsWith("|")) { head = null; continue; }
+    const cells = line.split("|").map((c) => c.trim());
+    if (!head) { head = cells.map((c) => c.toLowerCase()); continue; }
+    if (cells.every((c) => /^-*$/.test(c))) continue;
+    const col = (name) => cells[head.indexOf(name)] ?? "";
+    const avoid = col("avoid").replace(/`/g, "").split(",").map((s) => s.trim()).filter(Boolean);
+    terms.push({ term: col("term").replace(/\*/g, ""), code: col("in code").replace(/`/g, ""), avoid });
+  }
+  return terms;
 }
 
 function change(file) {
@@ -247,12 +252,13 @@ export function check(world, { tests = true } = {}) {
   if (world.changes.length) {
     const problems = [];
     for (const cr of world.changes) {
-      if (cr.status !== "done") { problems.push(`${cr.id} is ${cr.status}`); continue; }
+      if (cr.status !== "done") continue; // proposed or in progress: nothing to prove yet
       if (!world.tests.some((t) => t.text.includes(cr.id))) problems.push(`${cr.id} is done but no test names it`);
       const reqs = world.requirements?.map((r) => r.id) ?? [];
       for (const a of cr.affects) if (a.startsWith("REQ") && !reqs.includes(a)) problems.push(`${cr.id} affects ${a}, which is not in requirements.md`);
     }
-    add("changes", !problems.length, `${world.changes.length} change requests, done and traced`, problems);
+    const done = world.changes.filter((c) => c.status === "done").length;
+    add("changes", !problems.length, `${done} of ${world.changes.length} change requests done, each traced to a test`, problems);
   }
 
   for (const g of world.gates?.gates ?? []) {
@@ -303,7 +309,7 @@ export function maturity(world, results) {
     [3, "layers or bounded contexts that the code keeps", (world.layers && ok("layers")) || (world.contexts && ok("contexts"))],
     [4, "AGENTS.md, rules and skills for the agent", world.agents && world.rules.length > 0 && world.skills.length > 0],
     [4, "gates, and everything green", world.gates && allOk],
-    [5, "a change request, done and traced", world.changes.length > 0 && ok("changes")],
+    [5, "a change request, done and traced", world.changes.some((c) => c.status === "done") && ok("changes")],
   ];
   let level = 0;
   for (let l = 1; l <= 5; l++) {

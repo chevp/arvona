@@ -1,0 +1,22 @@
+{
+  "gates": [
+    {
+      "id": "G1",
+      "title": "every source file stays under 150 lines - a person can review it",
+      "kind": "max-lines",
+      "max": 150
+    },
+    {
+      "id": "G2",
+      "title": "the trace and the rules exist",
+      "kind": "require",
+      "files": ["TRACE.md", "world/AGENTS.md", "world/rules/R1-four-eyes.md", "world/rules/R3-audit-trail-is-append-only.md"]
+    },
+    {
+      "id": "G3",
+      "title": "fitness functions: idempotency, audit completeness, speed",
+      "kind": "command",
+      "run": "dotnet run --project Payments.csproj -v q -- FIT"
+    }
+  ]
+}

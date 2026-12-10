@@ -1,0 +1,6 @@
+{
+  "gates": [
+    { "id": "G1", "title": "every source file stays under 150 lines", "kind": "max-lines", "max": 150 },
+    { "id": "G2", "title": "trace and change log exist", "kind": "require", "files": ["TRACE.md", "world/changes/CR-1-upgrades-with-proration.md"] }
+  ]
+}

@@ -1,0 +1,13 @@
+src/clinic/application/Clock.java
+src/clinic/application/FrontDesk.java
+src/clinic/application/ReminderSender.java
+src/clinic/boot/Main.java
+src/clinic/domain/Appointment.java
+src/clinic/domain/Calendar.java
+src/clinic/domain/Patient.java
+src/clinic/domain/RuleBroken.java
+src/clinic/domain/Slot.java
+src/clinic/domain/Therapist.java
+src/clinic/infrastructure/ConsoleReminderSender.java
+src/clinic/infrastructure/SystemClock.java
+tests/ClinicTest.java

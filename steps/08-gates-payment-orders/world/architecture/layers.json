@@ -1,0 +1,6 @@
+{
+  "layers": {
+    "domain": { "path": "src/PaymentOrders/Domain", "may_use": [], "holds": "payment orders, IBAN, status rules, audit trail" },
+    "application": { "path": "src/PaymentOrders/Application", "may_use": ["domain"], "holds": "the treasury desk: submit, approve, execute" }
+  }
+}

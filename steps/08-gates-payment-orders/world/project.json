@@ -1,0 +1,6 @@
+{
+  "name": "payment-orders",
+  "stack": "C# on .NET 10",
+  "source": "src",
+  "test": "dotnet run --project Payments.csproj -v q"
+}

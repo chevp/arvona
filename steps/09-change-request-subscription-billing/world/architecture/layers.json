@@ -1,0 +1,6 @@
+{
+  "layers": {
+    "domain": { "path": "src/billing/domain", "may_use": [], "holds": "plans, subscriptions, proration, dunning schedule - pure" },
+    "application": { "path": "src/billing/application", "may_use": ["domain"], "holds": "the daily billing run and the card port" }
+  }
+}

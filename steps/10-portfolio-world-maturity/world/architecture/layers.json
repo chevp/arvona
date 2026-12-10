@@ -1,0 +1,7 @@
+{
+  "layers": {
+    "domain": { "path": "src/portfolio/domain", "may_use": [], "holds": "the delegation policy and the row of the report - pure" },
+    "application": { "path": "src/portfolio/application", "may_use": ["domain"], "holds": "building the report from the worlds it is given" },
+    "edge": { "path": "src/edge", "may_use": ["domain", "application"], "holds": "world-check, the file system, the HTML page" }
+  }
+}
