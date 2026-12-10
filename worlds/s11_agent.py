@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import random
 import shlex
 import subprocess
@@ -126,7 +127,8 @@ def command_policy(cmd: str):
 
     def policy(obs: dict, config: dict) -> dict:
         payload = json.dumps({"observation": obs, "allowed": config["actions"], "goal": config["goal"]})
-        out = subprocess.run(shlex.split(cmd), input=payload, capture_output=True, text=True, timeout=120)
+        args = cmd if os.name == "nt" else shlex.split(cmd)  # Windows parses its own command line
+        out = subprocess.run(args, input=payload, capture_output=True, text=True, timeout=120)
         if out.returncode != 0:
             return {"action": "stop", "reason": f"policy failed: {out.stderr.strip()[:200]}"}
         try:

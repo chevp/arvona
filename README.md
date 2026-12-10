@@ -48,11 +48,56 @@ python -m worlds --help
 | 11 | [An agent lives in the world](tutorial/11-the-agent.md) | Observe, decide, act, journal |
 | 12 | [The hub](tutorial/12-the-hub.md) | A person sees what the agent sees |
 
-## The example world
+## The example worlds
 
-[`examples/meadow-W5vAIaN6`](examples/meadow-W5vAIaN6) is a small meadow with a pond, three
-plants and a deer. Each chapter teaches it something new, so by the end it is
-a world with a map, rules, gates and an agent that tends it.
+| World | Shows |
+|---|---|
+| [`meadow-W5vAIaN6`](examples/meadow-W5vAIaN6) | a pond, three plants and a deer, written by hand. Every chapter teaches it something new; it ends at L4 *governed* with an agent that tends it. |
+| [`brook-FBiM3zHb`](examples/brook-FBiM3zHb) | compiled from [`world.grammar`](examples/brook-FBiM3zHb/world.grammar) in chapter 10; it reaches L5 *generative*. |
+
+## Five minutes, all chapters
+
+```
+python -m worlds build meadow             # 03: graph, incremental build, gen/map.svg
+python -m worlds diff meadow              # 04: what changed since the last build
+python -m worlds set meadow flora.fern health 0.4    # 05: write as the agent
+python -m worlds measure meadow           # 06: facts to data/facts.json
+python -m worlds kits                     # 07: shared building blocks
+python -m worlds gate                     # 08: G3 fails - the fern needs care
+python -m worlds agent meadow --steps 6 --tick       # 11: the agent repairs it
+python -m worlds compile brook            # 10: a world from a grammar
+python -m worlds build brook
+python -m worlds gate
+python -m worlds maturity                 # 09: brook L5, meadow L4
+python -m worlds hub                      # 12: open gen/hub.html
+git checkout -- examples                  # back to the start
+```
+
+## Layout
+
+```
+arvona.json      marks the playground root
+worlds/          the code: one module per chapter (s01_world.py ... s12_hub.py)
+tutorial/        the chapters
+examples/        the worlds
+kits/            shared building blocks          (chapter 07)
+tokens/          values everyone agrees on        (chapter 06)
+gates/           quality gates as data            (chapter 08)
+policies/        an example agent policy program  (chapter 11)
+tests/           walks the tutorial: python -m unittest discover tests
+```
+
+Each module registers its commands and hooks itself, so a chapter adds a
+file and rarely edits one. Where a chapter does edit an earlier file, its
+text says why.
+
+## Where the ideas come from
+
+The concepts are distilled from a private lab of content worlds that AI
+agents build and maintain: stable `id8` names, folder graphs with semantic
+diffs and per-property ownership, tokens with sources, kits, gates as data
+and a maturity ladder computed from disk. Arvona rebuilds them from scratch,
+small enough to read in an afternoon, with a meadow instead of a game.
 
 ## License
 
