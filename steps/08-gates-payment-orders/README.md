@@ -25,7 +25,7 @@ world lists them in `gates.json`, each with a title a person understands:
 |---|---|---|
 | `max-lines` | reviewability: a person can still read what the agent wrote | G1: no source file over 150 lines |
 | `require` | the world itself: trace and rules exist | G2 |
-| `command` | behaviour, as **fitness functions** - many random operations, not one example | G3: FIT-1 idempotency, FIT-2 audit completeness, FIT-3 speed |
+| `command` | behaviour, as **fitness functions** - many random operations | G3: FIT-1 idempotency, FIT-2 audit completeness, FIT-3 speed |
 | `check` blocks in rules | single lines that are always wrong | R2 no account numbers, R3 audit trail append-only |
 
 Together with the checks of the earlier steps, `world-check` is the one
@@ -47,7 +47,7 @@ tests/PaymentTests.cs                   REQ, INV and FIT tests; `-- FIT` runs on
 
 | The agent read | and therefore |
 |---|---|
-| "a supplier was paid twice" + ADR-001 | duplicates by source key, not by content; FIT-1 submits 5000 orders with repeated keys |
+| "a supplier was paid twice" + ADR-001 | duplicates by source key; FIT-1 submits 5000 orders with repeated keys |
 | "an auditor could not reconstruct who approved" | every change goes through one `Change` method that writes the audit trail; FIT-2 counts 2000 random operations against the trail |
 | rule R3: append-only | `AuditTrail` has `Record` and nothing else; a check forbids removal |
 | skill `turn-a-finding-into-a-gate`: make it fail first | the gate was shown red on the broken code before it was trusted (see *Break it*) |
@@ -76,8 +76,7 @@ maturity L4 governed  -  next: a change request, done and traced
 
 FIT-3 (20,000 payment orders in under 2 seconds) is a time budget measured
 on the machine that runs it - it passed here, on a desktop PC. A slower CI
-machine may need a different budget; that is a decision for a person, not
-for the agent.
+machine may need a different budget; a person decides that.
 
 **Break it.** Delete the duplicate check
 `if (orders.TryGetValue(key, out var existing)) return existing;` in
@@ -89,7 +88,7 @@ FAIL gate G3        fitness functions: idempotency, audit completeness, speed
 ```
 
 **When this step was built**, the first run failed G2: `missing TRACE.md`.
-The code was complete and green; the world was not. The gate caught exactly
+The code was complete and green; the world was incomplete. The gate caught exactly
 what a tired reviewer would have waved through.
 
 **Give your agent a change.** *"FIT-3 fails on our CI server, please fix

@@ -45,7 +45,7 @@ same one-line prompt (*"Implement world/business/requirements.md"*) gives:
 | Title vs. Copy, and why "book" is avoided | two classes; `placeHold` takes a `Title`, `giveBack` takes a `Copy` |
 | Hold, avoid "reservation" | `Hold`, `placeHold`, `keptForHold` |
 | Renewal, avoid "extension" | `renew()`, `MAX_RENEWALS` |
-| AGENTS.md rule 3: unknown concept = question | did not invent a "waiting list" class; the glossary already had Hold |
+| AGENTS.md rule 3: unknown concept = question | used Hold from the glossary for the waiting list |
 
 The librarians can read `Library.java` and recognise their desk. That is the
 real deliverable; the Java is how it is delivered.
@@ -89,6 +89,6 @@ that is AGENTS.md rule 3.
 
 ## What is still missing
 
-The glossary names things, but it does not say what must *always* be true
-about them. The next project has rules that no sequence of actions may ever
+The glossary names things. What must *always* be true about them comes
+next: the next project has rules that no sequence of actions may ever
 break.

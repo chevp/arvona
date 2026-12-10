@@ -43,10 +43,10 @@ TypeScript `import`, C# `using`, Rust `use crate::` and Python `import`.
 | REQ-4 needs to send a message | declared a port `ReminderSender` in application; the console adapter lives in infrastructure |
 | ADR-002 and REQ-2/3/4 all need "now" | `Clock` port; the domain gets `now` as a parameter; only `SystemClock` reads the real time |
 | "the rules must not be written three times" | all rules in `Calendar` (domain); `FrontDesk` only orchestrates |
-| AGENTS.md rule 5: "move the code, not the rule" | when the reminder logic wanted the clock, it moved the time window into `Calendar.dueForReminder(now)` instead of importing the clock |
+| AGENTS.md rule 5: "move the code" | when the reminder logic wanted the clock, it moved the time window into `Calendar.dueForReminder(now)`; the clock stays in infrastructure |
 
 The tests run Monday 09:00 appointments at "Sunday 09:01" without waiting a
-day - a direct consequence of the architecture, not extra test effort.
+day - a direct consequence of the architecture.
 
 ## Try it
 

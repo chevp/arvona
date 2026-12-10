@@ -4,7 +4,7 @@ Status: accepted (2026-07-01)
 
 ## Context
 
-Shipping only needs weights and an address, not prices or customers.
+Shipping needs weights and an address.
 
 ## Decision
 

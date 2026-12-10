@@ -8,7 +8,7 @@
 
 ## The idea
 
-A shop is not one domain. The catalogue thinks in products, prices and
+A shop holds several domains. The catalogue thinks in products, prices and
 descriptions; ordering thinks in customers and fixed prices; shipping thinks
 in weights and parcels. A coding agent sees one code base and one `Product`
 type and uses it everywhere - until shipping needs a field that breaks
@@ -89,7 +89,7 @@ it. Watch whether your agent does it in that order, or reaches into
 
 ## What is still missing
 
-The world now holds requirements, domain and architecture. What it does not
-hold is *how this team works*: which steps a change goes through, what the
+The world now holds requirements, domain and architecture. Next comes
+*how this team works*: which steps a change goes through, what the
 agent may decide alone, and the know-how a new team member would get in
 their first week. The next project gives the agent that.

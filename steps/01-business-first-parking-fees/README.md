@@ -4,7 +4,7 @@
 
 | Concept | Project | Stack |
 |---|---|---|
-| The business requirement is the source, not the prompt | Parking fees of a city garage | TypeScript |
+| The business requirement is the source | Parking fees of a city garage | TypeScript |
 
 ## The idea
 
@@ -13,8 +13,8 @@ It will also invent the rules: an hourly rate, a rounding mode, maybe a
 grace period. Every invented rule is a guess, and the code looks just as
 confident where it guessed as where it knew.
 
-The first part of a world for a coding agent is therefore not code and not
-a prompt. It is the **business requirement**, written down with ids and
+The first part of a world for a coding agent is therefore the **business
+requirement**, written down with ids and
 acceptance criteria, in a place the agent reads before it writes:
 
 ```
@@ -34,8 +34,8 @@ The prompt was one sentence: *"Implement world/business/requirements.md."*
 
 | The agent read | and therefore |
 |---|---|
-| REQ-2: "every **started** hour, counted from entry" | rounds up with `Math.ceil`, not to the nearest hour |
-| REQ-3: "each further started 24-hour period is charged again" | splits the stay into full days and a rest, instead of capping the whole stay at 18.00 |
+| REQ-2: "every **started** hour, counted from entry" | rounds up with `Math.ceil` |
+| REQ-3: "each further started 24-hour period is charged again" | splits the stay into full days and a rest, each day capped at 18.00 |
 | "a cent too much is a complaint" | computes in integer Rappen, never in floating-point francs |
 | AGENTS.md rule 3 | names every test after the requirement it proves |
 
@@ -78,5 +78,5 @@ of guessing.
 
 ## What is still missing
 
-The requirement says *what*, but not in which words. The next project shows
+The requirement says *what*. The words for it come next: the next project shows
 what happens when the code speaks a different language than the business.

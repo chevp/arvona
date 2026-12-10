@@ -8,9 +8,9 @@ back:
 2. Decide where it belongs:
    - a single line pattern that is always wrong -> a `check` block in a rule or ADR
    - a property of the behaviour -> a fitness function `FIT-n` in the tests
-     (many random or repeated operations, not one example)
+     (many random or repeated operations)
    - a size or a file that must exist -> a `max-lines` or `require` gate
-3. Make the gate fail on the old, broken behaviour first. A gate that never
-   failed has not been shown to work.
+3. Make the gate fail on the old, broken behaviour first. Only a gate seen red
+   is shown to work.
 4. Fix the code until the gate passes.
 5. Add the gate to `gates.json` with a title a person understands.

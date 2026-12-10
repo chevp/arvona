@@ -18,4 +18,4 @@ messages - and infrastructure implements them.
 ## Consequences
 
 - The domain and the use cases are tested without a database or a clock.
-- A new channel (an app) is a new adapter, not a copy of the rules.
+- A new channel (an app) is a new adapter over the same rules.

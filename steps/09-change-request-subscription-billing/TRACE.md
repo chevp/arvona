@@ -11,4 +11,4 @@
 | INV-2 upgrade never costs more (added by CR-1) | `upgradeCharge` | `CR-1 INV-2 ...` |
 | INV-3 paused or cancelled never charged | first line of `dueToday` | `INV-3 ...` |
 | CR-1 upgrades with proration | see REQ-2, REQ-5, INV-2 | `tests/cr-1.test.ts` |
-| CR-2 downgrades | proposed, not carried out | - |
+| CR-2 downgrades | proposed, open | - |

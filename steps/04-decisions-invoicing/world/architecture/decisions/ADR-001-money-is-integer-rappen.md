@@ -10,8 +10,7 @@ computed VAT on floats, and one invoice was off by one Rappen.
 ## Decision
 
 Every amount of money is a `Money` value that wraps an `i64` number of
-Rappen. No `f32` or `f64` appears in the source code, also not for
-percentages: 8.1 % is written as 81 per mille.
+Rappen. Percentages are integers too: 8.1 % is written as 81 per mille.
 
 ## Consequences
 

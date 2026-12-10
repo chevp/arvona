@@ -15,8 +15,8 @@ ledger owns. No code derives a number from the clock or from randomness.
 ## Consequences
 
 - An invoice is a draft (no number) until the ledger issues it.
-- The year is passed in by the caller; the library does not read the clock.
+- The caller passes in the year.
 
 ```check
-{ "id": "ADR-003", "forbid": "SystemTime|Instant::now|rand::", "in": "src/", "because": "numbers come from the ledger's sequence, not from the clock or randomness" }
+{ "id": "ADR-003", "forbid": "SystemTime|Instant::now|rand::", "in": "src/", "because": "numbers come from the ledger's sequence" }
 ```

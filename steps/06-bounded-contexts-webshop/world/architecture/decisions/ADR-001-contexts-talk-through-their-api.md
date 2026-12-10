@@ -16,6 +16,6 @@ the context's own classes.
 
 ## Consequences
 
-- A context can rename anything that is not in its `api.ts`.
+- A context can rename anything outside its `api.ts`.
 - `world-check` reports every import that crosses a context border
   anywhere but the API.

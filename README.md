@@ -75,7 +75,7 @@ is traced, the gates are green and the tests pass. Then it names the
 
 | Level | | The world has |
 |---|---|---|
-| L0 | code only | nothing an agent can read |
+| L0 | code only | code alone |
 | L1 | required | requirements, each with a test, tests green |
 | L2 | domain-backed | + glossary the code follows, invariants with tests |
 | L3 | architected | + decisions, layers or contexts the code keeps |
@@ -99,8 +99,8 @@ With `--no-tests` every world can be checked with Node alone.
 
 Open a step folder in Claude Code (or another agent that reads `AGENTS.md`)
 and give it the change from *Give your agent a change*. Then run
-`world-check`. The point is not whether the agent writes good code - it is
-whether the world told it enough to write the *right* code.
+`world-check`. The point: the world tells the agent enough to write the
+*right* code.
 
 ## License
 

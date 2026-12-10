@@ -10,7 +10,7 @@ below is what you work from.
 1. Read `business/requirements.md` - what the claims department needs.
 2. Read `domain/glossary.md` and `domain/invariants.md` - the language and
    what is always true. Note: in this domain an **assessor** is a human
-   expert. You are not an assessor, and nothing in the code is called "agent".
+   expert; the word "agent" stays out of the code.
 3. Read `architecture/` - layers and decisions.
 4. Read `rules/` - what must hold. Each rule has an id; cite it when you
    follow it or when it stops you.

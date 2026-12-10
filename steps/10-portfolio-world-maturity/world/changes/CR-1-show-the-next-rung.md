@@ -16,7 +16,7 @@ The report said "L2 - agent with review". The next question was always
 | requirements | REQ-4 is new |
 | glossary | new term **Rung** (`next`) |
 | invariants | none |
-| decisions | ADR-002: the rung comes from `world-check` (`maturity().next`), not computed again |
+| decisions | ADR-002: the rung comes from `world-check` (`maturity().next`) |
 | architecture | domain: `Row.next`; edge: passes it through; page: a column |
 | tests | `CR-1 REQ-4 ...` |
 

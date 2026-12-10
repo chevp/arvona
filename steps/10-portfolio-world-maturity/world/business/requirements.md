@@ -11,7 +11,7 @@ decides how much a coding agent may do alone in each of them.
 ## REQ-2: A delegation for every project
 
 - The delegation follows from level and findings, by the policy of ADR-001
-- The report says it in words a person acts on, not only as a level
+- The report says it in words a person acts on
 
 ## REQ-3: The report is a page and a table
 

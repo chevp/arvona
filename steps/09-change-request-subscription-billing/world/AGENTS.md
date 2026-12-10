@@ -12,7 +12,7 @@ a side effect; the world below is what you work from.
 
 Follow `skills/carry-out-a-change-request.md`. In short: **the world
 changes first, the code follows** (rule R1). A change request that touches
-code but leaves `requirements.md` unchanged is not done - the next agent
+code but leaves `requirements.md` unchanged is still open - the next agent
 would read the old rule and "fix" your code back.
 
 ## You decide alone

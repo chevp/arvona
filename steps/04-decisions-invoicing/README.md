@@ -4,11 +4,11 @@
 
 | Concept | Project | Stack |
 |---|---|---|
-| Decisions are written down once and enforced, not re-made every session | Invoices of a carpentry workshop | Rust |
+| Decisions are written down once and enforced in every session | Invoices of a carpentry workshop | Rust |
 
 ## The idea
 
-Some choices are not business rules, and not in the domain either: how to
+Some choices belong to the architecture: how to
 represent money, what to do with errors, where numbers come from. A human
 team makes such a choice once and remembers it. A coding agent starts every
 session without that memory and makes the choice again - often differently.
@@ -33,7 +33,7 @@ world/
   domain/glossary.md, invariants.md
   architecture/decisions/           NEW
     ADR-001-money-is-integer-rappen.md
-    ADR-002-domain-code-does-not-panic.md
+    ADR-002-domain-code-returns-errors.md
     ADR-003-numbers-come-from-one-sequence.md
 src/money.rs, src/ledger.rs         the code
 tests/invoicing.rs                  one test per requirement and invariant
@@ -43,7 +43,7 @@ tests/invoicing.rs                  one test per requirement and invariant
 
 | The agent read | and therefore |
 |---|---|
-| ADR-001: no floats, also not for percentages | 8.1 % is `VAT_PER_MILLE = 81`; rounding happens only in `Money::percent_rounded_to_5` |
+| ADR-001: integer Rappen, percentages included | 8.1 % is `VAT_PER_MILLE = 81`; rounding happens only in `Money::percent_rounded_to_5` |
 | ADR-002: return `Result`, never panic | every refusal is an `InvoiceError` variant; `unwrap()` only in tests |
 | ADR-003: no clock, no randomness | the year is a parameter of `issue`; the library never asks what day it is |
 | INV-3 + glossary "Issue": final from then on | `Draft` is mutable, `Invoice` has private fields and no setters - the type system keeps INV-3 |
@@ -84,8 +84,8 @@ FAIL decisions      3 enforced parts of decisions and rules
 
 **A lesson from building this step.** The glossary first listed "entry" as
 a word to avoid (for line item). `world-check` then flagged
-`HashMap::entry` - a Rust API, not a domain word. The fix was to the world
-(the glossary), not to the code. Worlds are maintained, too.
+`HashMap::entry` - a Rust API. The fix went into the world (the
+glossary). Worlds are maintained, too.
 
 **Give your agent a change.** *"Customers abroad pay no Swiss VAT."* That is
 a business rule (a new REQ) and probably a new ADR (where is the customer's

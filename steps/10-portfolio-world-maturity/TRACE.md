@@ -8,4 +8,4 @@
 | REQ-4 the next rung (added by CR-1) | `Row.next` from `maturity().next` (ADR-002) | `CR-1 REQ-4 ...` |
 | INV-1 a finding is never delegated alone | first line of `delegation` | `INV-1 ...` |
 | INV-2 every project exactly once | `report` | `INV-2 ...` |
-| R1 worlds, not teams | no names, no ranking in the page | `decisions` check |
+| R1 the report judges worlds | levels, findings, rungs | `decisions` check |

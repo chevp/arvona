@@ -1,4 +1,4 @@
-# ADR-001: Duplicates are recognised by the source key, not by content
+# ADR-001: Duplicates are recognised by the source key
 
 Status: accepted (2026-09-01)
 

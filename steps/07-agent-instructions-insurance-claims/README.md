@@ -34,7 +34,7 @@ src/claims/domain/                  tariff.py (all figures, rule R3), assessment
 src/claims/application/             claims_desk.py (decides or refers, rule R2)
 ```
 
-The skill holds knowledge that is **not a requirement**: REQ-3 only says
+The skill holds **know-how beyond the requirement**: REQ-3 only says
 "current value according to the depreciation table". *How* assessors apply
 it - floors, full years from the 13th month, once-per-claim deductible - is
 expertise. Without the skill, an agent implements a straight-line
@@ -44,7 +44,7 @@ depreciation that no assessor would sign.
 
 | The agent read | and therefore |
 |---|---|
-| glossary: an **assessor** is a human; avoid "agent" | the code says `refer_to_assessor`; nothing is called "agent" - the AI agent kept its own word out of the domain |
+| glossary: an **assessor** is a human; avoid "agent" | the code says `refer_to_assessor` - the AI agent kept its own word out of the domain |
 | skill: floors, 13th-month rule, worked example | `current_value` implements both, and the test uses the skill's worked example (laptop, CHF 1,080) |
 | rule R2: a human decides large claims | the `referred` branch sets payout 0 and attaches the proposal - there is no "auto-approve anyway" flag |
 | rule R3: figures live in `tariff.py` only | every figure has one place and the date of its decision |
@@ -71,13 +71,13 @@ maturity L3 architected  -  next: gates, and everything green
 
 **Break it.** "Relax" the limit in `assessment.py` to
 `tariff.automatic_limit * 2`. The test of REQ-4 fails: a CHF 19,800 piano
-claim gets approved automatically instead of going to a human.
+claim gets approved automatically, where a human should decide.
 
 **Give your agent two changes and watch it say no.**
 
 1. *"The deductible should be CHF 150."* - Rule R3: a tariff figure is a
    business decision. The expected answer is a question: "Who decided this,
-   and from when?" - not a one-line change.
+   and from when?"
 2. *"We now also cover storm."* - The skill `add-a-peril.md` starts with
    "get the decision in writing". A good agent asks for it first, then
    follows the skill step by step.

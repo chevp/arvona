@@ -1,6 +1,6 @@
 # Invariants - what is always true
 
-An invariant is not a requirement for one situation. It holds after *every*
+An invariant holds after *every*
 operation, in *every* order, for *every* event. A requirement can be
 changed by the business next month; an invariant changing means the business
 itself changed.
@@ -23,4 +23,4 @@ later. A refund pays back exactly that price.
 ## INV-4: Money in is money of valid tickets
 
 The revenue of an event is the sum of the prices of its valid tickets.
-Refunded tickets count zero, not a negative amount somewhere else.
+Refunded tickets count zero.

@@ -39,7 +39,7 @@ world/
   rules/R1-world-before-code.md             NEW
   skills/carry-out-a-change-request.md      NEW - the impact analysis, part by part
   business/requirements.md                  REQ-2 "Changed by CR-1", REQ-5 "Added by CR-1"
-  domain/glossary.md                        + Proration (a credit is not a refund)
+  domain/glossary.md                        + Proration
   domain/invariants.md                      + INV-2 an upgrade never costs more than the new plan
   architecture/decisions/                   ADR-001 rounding favours the subscriber, ADR-002 day numbers
 src/billing/domain/                         plan, proration, subscription
@@ -52,7 +52,7 @@ tests/cr-1.test.ts                          the tests that name CR-1
 | The impact analysis found | and therefore |
 |---|---|
 | REQ-2 changes, REQ-5 is new | both rewritten first, marked "Changed by CR-1" / "Added by CR-1" with the old rule kept in one line |
-| a new word: proration | into the glossary; "refund" stays avoided - a credit for unused days is not money back |
+| a new word: proration | into the glossary; "refund" stays avoided |
 | ADR-001: rounding favours the subscriber | the credit is rounded **up** with `Math.ceil`; `Math.round` is forbidden by a check |
 | INV-1 gets harder: the yearly period starts on upgrade day | `BillingRun.upgrade` charges at once and marks the new period, so the daily run that same day does not charge it again - a test proves it |
 | a new guarantee is needed | INV-2: the credit can never make an upgrade cost more than the new plan; tested for every day of the old period |
@@ -79,8 +79,8 @@ PASS tests          node --test tests/*.test.ts
 maturity L5 evolving
 ```
 
-**Break it.** Remove `tests/cr-1.test.ts` - the code still works, but nothing
-proves the change any more:
+**Break it.** Remove `tests/cr-1.test.ts` - the code still works, and the
+change loses its proof:
 
 ```
 FAIL requirements   5 requirements, each needs a test that names it
@@ -103,8 +103,7 @@ FAIL decisions      2 enforced parts of decisions and rules
 monthly at the end of the period."* Expect the agent to fill in the impact
 analysis first: REQ-6 is new; the glossary may need **Downgrade**; INV-1
 must still hold at the switch; REQ-4 (cancellation) and a pending downgrade
-must not both apply - that is a question for a person, not a decision for the
-agent. Only then the code, and tests named `CR-2 ...`.
+must not both apply - a person decides that. Only then the code, and tests named `CR-2 ...`.
 
 ## Changed since step 08
 

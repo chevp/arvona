@@ -15,7 +15,7 @@ buy, refund, buy again, refund late, buy the same seat from a second
 attendee. That is how the agency sold seat C-12 twice.
 
 An **invariant** is a rule that holds after *every* operation in *every*
-order. It belongs to the domain, not to one feature, so it lives next to the
+order. It belongs to the whole domain, so it lives next to the
 glossary:
 
 ```
@@ -37,7 +37,7 @@ Tickets.csproj                 one console program, no test framework needed
 | INV-1 "a seat is sold at most once" | checks free seats in `Buy` **and** re-checks all invariants in `CheckInvariants()` after every change |
 | INV-3 "the price never changes" | `Ticket.PriceRappen` has no setter; `Refund` returns exactly that value |
 | AGENTS.md rule 4: random sequences | one test runs 5000 random buys and refunds and checks the invariants after each one |
-| "a refused action is fine; a broken invariant is not" | `Refused` for business refusals, `InvalidOperationException` only for a broken invariant - two different things |
+| "a refused action is fine; a broken invariant is a bug" | `Refused` for business refusals, `InvalidOperationException` only for a broken invariant - two different things |
 
 ## Try it
 
@@ -67,7 +67,7 @@ FAIL INV-1 INV-2 INV-4 hold after 5000 random purchases and refunds: INV-1 broke
 **Give your agent a change.** *"Let attendees exchange a ticket for another
 seat."* Ask it how it keeps INV-1 and INV-3 during the exchange - is there a
 moment where the attendee holds two seats, or none? A good agent designs the
-exchange so that no such moment exists, instead of adding a test afterwards.
+exchange so that every moment keeps both invariants, and then tests it.
 
 ## Changed since step 02
 

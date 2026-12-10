@@ -1,7 +1,7 @@
 # Working on parking-fees
 
-You are a coding agent on this project. The code is not the source of truth;
-the world is.
+You are a coding agent on this project. The world is the source of truth;
+the code follows it.
 
 1. Read `business/requirements.md` before you write code.
 2. Implement exactly what the requirements say. If they do not say it, do not

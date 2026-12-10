@@ -1,6 +1,6 @@
 # Event tickets - Konzerthaus am See
 
-The concert hall sells its own tickets again instead of through an agency.
+The concert hall sells its own tickets again.
 The agency's system once sold seat C-12 twice for the New Year's concert;
 that must never happen again.
 

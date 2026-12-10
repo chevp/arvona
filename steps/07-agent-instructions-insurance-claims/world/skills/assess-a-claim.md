@@ -8,7 +8,7 @@ Use this skill to understand, check or change the assessment.
 Is the peril covered (fire, water, theft)? If not: decline, and say in one
 sentence which peril the policy covers. Policyholders often do not know
 that, for example, storm damage to the balcony furniture is a building
-claim, not a household claim.
+claim.
 
 ## 2. Current value of each item
 
@@ -31,8 +31,7 @@ Worked example: a laptop, CHF 1,800 new, 2 years and 3 months old ->
 
 ## 3. Deductible
 
-Subtract CHF 200 from the sum of the current values, once per claim, not
-per item. The payout is never negative.
+Subtract CHF 200 from the sum of the current values, once per claim. The payout is never negative.
 
 ## 4. Limit
 

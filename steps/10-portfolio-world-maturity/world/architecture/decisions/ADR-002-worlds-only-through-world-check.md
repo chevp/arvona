@@ -2,8 +2,7 @@
 
 Status: accepted (2026-11-02)
 
-The portfolio does not parse `requirements.md` or `gates.json` itself. A
-second parser would drift from the checker, and the report would say a
+The portfolio gets every world through `world-check`. A second parser would drift from the checker, and the report would say a
 project is green while `world-check` says red. Only the edge calls
 `world-check`; the domain and the application get plain rows.
 

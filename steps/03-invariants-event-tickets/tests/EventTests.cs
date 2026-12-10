@@ -78,7 +78,7 @@ public static class EventTests
                 else if (bought.Count > 0)
                     ev.Refund(bought[random.Next(bought.Count)], Start.AddDays(-random.Next(0, 5)));
             }
-            catch (Refused) { /* a refused action is fine; a broken invariant is not */ }
+            catch (Refused) { /* a refused action is fine; a broken invariant is a bug */ }
             ev.CheckInvariants();
         }
     }

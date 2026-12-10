@@ -12,7 +12,7 @@ Nine projects, nine worlds, each at its own level. Whoever is responsible
 for all of them has one question every week: **which projects may an agent
 change on its own, and what is missing in the others?**
 
-The answer is not a feeling. It follows from the world:
+The answer follows from the world:
 
 | Level | Name | The world has |
 |---|---|---|
@@ -38,7 +38,7 @@ world/
   domain/glossary.md                      portfolio, world, maturity level, rung, finding, delegation
   architecture/decisions/ADR-001          the one delegation policy - thresholds only in the domain
   architecture/decisions/ADR-002          worlds are read only through world-check
-  rules/R1-the-report-does-not-judge-people.md
+  rules/R1-the-report-judges-worlds.md
   skills/read-the-portfolio.md            domain know-how of the lead
 src/portfolio/domain/                     delegation policy, row
 src/portfolio/application/report.ts       the report and the table
@@ -51,7 +51,7 @@ src/edge/                                 world-check, the page, main
 |---|---|
 | ADR-002: only through world-check | `src/edge/worlds.ts` imports `portfolio()` from the checker; the domain gets plain rows; a check forbids `readFileSync` in `src/portfolio` |
 | ADR-001: thresholds only in the domain | `BY_LEVEL` in `delegation.ts`; a check forbids `level >= 4` anywhere else |
-| rule R1: worlds, not teams | no owner column, no ranking, no "worst project" - a check forbids the words |
+| rule R1: the report judges worlds | the page shows levels, findings and rungs; a check keeps ranking words out |
 | skill: findings first | the first line of `delegation()` is INV-1 |
 
 ## Try it
@@ -89,8 +89,8 @@ written: out/portfolio.html
 ```
 
 `out/portfolio.html` is the same as a page, with every finding and rung
-listed. By default the report does not run the tests of the other projects
-(that needs all five toolchains); `--tests` runs them too.
+listed. By default the report checks the worlds with Node alone; `--tests`
+runs the tests of every project too (all five toolchains).
 
 Read the table top to bottom and you have read the tutorial: every step
 added one rung.
