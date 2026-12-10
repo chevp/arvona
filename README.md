@@ -43,6 +43,7 @@ python -m worlds --help
 | 06 | [Measured facts and tokens](tutorial/06-tokens.md) | Values with a source; drift is a finding |
 | 07 | [Kits](tutorial/07-kits.md) | Shared building blocks; copies are forks |
 | 08 | [Quality gates as data](tutorial/08-gates.md) | A problem that must not come back is a gate |
+| 09 | [The maturity ladder](tutorial/09-maturity.md) | L0 to L5, computed from disk |
 
 ## The example world
 
